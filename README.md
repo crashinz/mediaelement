@@ -4,6 +4,21 @@ A compact, themeable player for **MP3, other browser-supported audio files and Y
 
 [Download ZIP](https://github.com/crashinz/mediaelement/archive/refs/heads/master.zip) · [HTML example](player/index.html) · [Player script](player/player.js) · [Styles](player/Generic.css) · [Changelog](changelog.md)
 
+## How this fork differs from MediaElement.js 4.2.8
+
+You can change the track, size and colors in one place at the top of the [HTML example](player/index.html). For example, to reuse the player on a second page, change `--youtube-link` and `--audio-player-text-buttons` in that page’s `:root` block. Both pages can share the same JavaScript and stylesheet.
+
+| Feature | [Original 4.2.8](https://github.com/crashinz/mediaelement/tree/85f448435b19ecddd27fa38ba38f022ddcd91eda) | This fork |
+| --- | --- | --- |
+| YouTube setup | The demo switches sources with a dropdown and `setSrc()`. | The page reads `--youtube-link` and sets the audio source before the controls appear. |
+| Audio bar size | The engine defaults to 400 × 40 pixels. | The example starts at 252 × 30 pixels. The script reads both dimensions from CSS. |
+| Control icons | Buttons use the shared `mejs-controls.svg` sprite. | CSS shapes, gradients and text symbols draw the controls without a separate icon file. |
+| Colors | The stock stylesheet sets colors on individual controls. | One accent colors the buttons, time, progress and volume. Individual settings let you fine-tune each part. |
+| Background | The standard player container has a black background. | The page matches the player to its background color or makes the player base transparent over an image. |
+| JavaScript API | `$('audio').mediaelementplayer()` or `new MediaElementPlayer(...)` | `$('audio').player()` or `new window.player(...)` |
+
+**Playback support** comes from the original 4.2.8 engine. It already supported MP3, other browser-supported audio files and YouTube. I use YouTube playback on my live website with this custom audio bar.
+
 ## Try it
 
 Extract the ZIP and open **player/index.html**. Choose a local audio file, press Play and use **Control color** to preview a new accent. The file stays on your device. Reload to choose another track.
@@ -51,7 +66,7 @@ In the [complete example](player/index.html), set `--youtube-link` to a quoted Y
 </script>
 ```
 
-Serve embeds over HTTP or HTTPS. YouTube needs network access and an embeddable video. Browsers may require a click for playback. Compatibility with current services can vary with this older engine.
+Serve embeds over HTTP or HTTPS. YouTube needs network access and an embeddable video. Browsers may require a click for playback.
 
 ## Customize the page
 
