@@ -15,18 +15,18 @@ if (typeof jQuery !== 'undefined') {
 // turn into plugin
 (($) => {
 	if (typeof $ !== 'undefined') {
-		$.fn.mediaelementplayer = function (options) {
+		$.fn.player = function (options) {
 			if (options === false) {
 				this.each(function () {
-					const player = $(this).data('mediaelementplayer');
+					const player = $(this).data('player');
 					if (player) {
 						player.remove();
 					}
-					$(this).removeData('mediaelementplayer');
+					$(this).removeData('player');
 				});
 			} else {
 				this.each(function () {
-					$(this).data('mediaelementplayer', new MediaElementPlayer(this, options));
+					$(this).data('player', new MediaElementPlayer(this, options));
 				});
 			}
 			return this;
@@ -34,7 +34,7 @@ if (typeof jQuery !== 'undefined') {
 
 		$(document).ready(() => {
 			// auto enable using JSON attribute
-			$(`.${mejs.MepDefaults.classPrefix}player`).mediaelementplayer();
+			$(`.${mejs.MepDefaults.classPrefix}player`).player();
 		});
 	}
 })(mejs.$);

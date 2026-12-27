@@ -2028,7 +2028,7 @@ class MediaElementPlayer {
 	}
 }
 
-window.MediaElementPlayer = MediaElementPlayer;
-mejs.MediaElementPlayer = MediaElementPlayer;
+window.player = MediaElementPlayer;
+mejs.player = MediaElementPlayer;
 
 export default MediaElementPlayer;

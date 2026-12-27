@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom MediaElement audio player</title>
+  <link rel="stylesheet" href="Generic.css">
+  <style>
+    :root {
+        /* Set a quoted YouTube watch URL here, or choose a local file below. */
+        --youtube-link: "";
+        --background-image: "";
+        --website-bg-color: #101a21;
+        --audio-player-bg: var(--website-bg-color);
+        --audio-player-text-buttons: #00A5C5;
+        --play-icon-width: 14px;
+        --play-icon-height: 16px;
+        --pause-icon-width: 14px;
+        --pause-icon-height: 16px;
+        --player-overlay-size: 64px;
+        --player-symbol-size: 16px;
+        --player-replay-size: 18px;
+        --player-width: 252px;
+        --player-height: 30px;
+        --audio-player-volume-track: var(--audio-player-bg);
+        --audio-player-progress-bg: var(--audio-player-bg);
+        --audio-player-track-bg: var(--audio-player-bg);
+        --audio-player-buffering-color: rgba(0,0,0,.25);
+        --audio-player-volume-popup-bg: rgba(50,50,50,.70);
+        --audio-player-hover-color: #FFFFFF;
+        --audio-player-focus-color: #999999;
+        --player-accent: var(--audio-player-text-buttons);
+        --audio-player-progress: var(--player-accent);
+        --audio-player-progress-handle: var(--player-accent);
+        --audio-player-gradient: rgba(0,0,0,.35);
+        --audio-player-spinner-track: rgba(122,122,122,.20);
+        --audio-player-icon-color: var(--player-accent);
+        --audio-player-volume-fill: var(--player-accent);
+        --player-tooltip-bg: var(--audio-player-bg);
+        --player-tooltip-border: var(--player-accent);
+        --player-tooltip-text: var(--audio-player-text-buttons);
+    }
+
+    .audio-container {
+        width: var(--player-width);
+        margin: 2rem auto 1.5rem;
+    }
+
+    /* Demo layout */
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--website-bg-color) center / cover;
+        color: #edf6fa;
+        font: 1rem/1.55 system-ui, sans-serif;
+    }
+    main { width: min(90vw, 28rem); text-align: center; }
+    h1 { margin: 0; letter-spacing: -.04em; }
+    p { color: #b4c9d3; }
+    input { max-width: 100%; vertical-align: middle; }
+    input::file-selector-button {
+        padding: .65rem 1rem;
+        background: #93e9f7;
+        color: #101a21;
+        border: 0;
+        border-radius: .4rem;
+        cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MediaElement audio</h1>
+    <div id="picker">
+      <p>Choose an audio file to try the controls. It stays on your device.</p>
+      <input id="track" type="file" accept="audio/*" aria-label="Choose audio">
+    </div>
+    <div class="audio-container" hidden>
+      <audio id="player2" preload="none" controls loop autoplay>
+        <source id="youtubeSource" type="video/x-youtube">
+      </audio>
+    </div>
+    <label>Control color <input type="color" value="#00a5c5" id="accent"></label>
+    <p id="status" role="status"></p>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+          integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="player.js"></script>
+  <script>
+    const root = document.documentElement;
+    const rootStyles = getComputedStyle(root);
+    function setting(name) {
+        return rootStyles.getPropertyValue(name).trim().replace(/^["']|["']$/g, '');
+    }
+
+    const bg = setting('--background-image');
+    root.style.setProperty('--audio-player-bg', bg ? 'transparent' : setting('--website-bg-color'));
+    document.body.style.backgroundImage = bg ? 'url("' + bg + '")' : 'none';
+
+    const source = document.getElementById('youtubeSource');
+    const youtubeUrl = setting('--youtube-link');
+    function startPlayer() {
+        document.querySelector('.audio-container').hidden = false;
+        const options = {
+            audioWidth: parseInt(setting('--player-width'), 10),
+            audioHeight: parseInt(setting('--player-height'), 10)
+        };
+        if (window.jQuery) {
+            $('#player2').player(options);
+        } else {
+            // Also works when the jQuery CDN is offline.
+            new window.player(document.getElementById('player2'), options);
+        }
+    }
+
+    if (youtubeUrl) {
+        document.getElementById('picker').hidden = true;
+        source.src = youtubeUrl;
+        startPlayer();
+    } else {
+        // Local preview only. Wait for Play instead of starting on file selection.
+        document.getElementById('player2').autoplay = false;
+        document.getElementById('track').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+            source.type = file.type || 'audio/mpeg';
+            source.src = URL.createObjectURL(file);
+            startPlayer();
+            this.disabled = true;
+            document.getElementById('status').textContent = 'Reload to choose another file.';
+        });
+    }
+
+    document.getElementById('accent').addEventListener('input', function () {
+        root.style.setProperty('--audio-player-text-buttons', this.value);
+    });
+  </script>
+</body>
+</html>
