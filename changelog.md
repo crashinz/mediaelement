@@ -4,6 +4,8 @@
 
 ### Page integration
 
+- Bundle jQuery 3.7.1 and its MIT license. The example loads both scripts locally for offline audio playback.
+
 - Read the quoted YouTube URL from `--youtube-link` and assign it to the `video/x-youtube` source before startup.
 - Read dimensions from CSS and pass them to `.player()` as pixel values.
 - Match the page color or use a transparent player base when a background image is configured.

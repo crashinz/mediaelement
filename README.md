@@ -25,7 +25,14 @@ Extract the ZIP and open **player/index.html**. Choose a local audio file, press
 
 ## Use it on a website
 
-Copy the **player** folder. The [example HTML](player/index.html) includes all the theme settings in its `:root` block. Keep those settings with the stylesheet. Load jQuery before `player.js` to use `.player()`. The example also works with the standalone constructor if the jQuery CDN is unavailable.
+Copy the **player** folder. The [example HTML](player/index.html) includes all the theme settings in its `:root` block. Keep those settings with the stylesheet. The download includes [jQuery 3.7.1](player/jquery-3.7.1.min.js) ([MIT license](player/jquery-LICENSE.txt)), so you can try local files offline. YouTube still requires an internet connection.
+
+For a page one folder below the site root, load the scripts in this order before calling `.player()`. If your page already loads jQuery, skip the first line.
+
+```html
+<script src="../player/jquery-3.7.1.min.js"></script>
+<script src="../player/player.js"></script>
+```
 
 ### MP3 and other audio files
 

@@ -85,8 +85,7 @@
     <label>Control color <input type="color" value="#00a5c5" id="accent"></label>
     <p id="status" role="status"></p>
   </main>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-          integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="jquery-3.7.1.min.js"></script>
   <script src="player.js"></script>
   <script>
     const root = document.documentElement;
@@ -110,7 +109,7 @@
         if (window.jQuery) {
             $('#player2').player(options);
         } else {
-            // Also works when the jQuery CDN is offline.
+            // Use the standalone constructor if jQuery is omitted.
             new window.player(document.getElementById('player2'), options);
         }
     }
